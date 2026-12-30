@@ -1716,7 +1716,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         const currentVnHour = getVietnamHour();
-        const isQuietHours = currentVnHour >= 22 || currentVnHour < 5;
+        const isQuietHours = currentVnHour >= 23 || currentVnHour < 5;
 
         if (loginError) {
             if (!isTeacherSaved && isQuietHours) {
@@ -1745,7 +1745,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const val = studentNameInput.value.trim().toUpperCase();
             if (val === 'PTMN' || val.includes('PTMN')) {
                 const currentVnHour = getVietnamHour();
-                const isQuietHours = currentVnHour >= 22 || currentVnHour < 5;
+                const isQuietHours = currentVnHour >= 23 || currentVnHour < 5;
                 if (loginError && isQuietHours) {
                     loginError.style.display = 'none';
                     loginError.textContent = '';
@@ -1806,9 +1806,9 @@ document.addEventListener('DOMContentLoaded', () => {
             // Không yêu cầu mật khẩu đối với Giáo viên PTMN
             // Giáo viên được phép truy cập bất kỳ lúc nào, kể cả ban đêm
         } else {
-            // Giới hạn thời gian đăng nhập cho học viên: Không cho đăng nhập từ 22:00 đến 05:00 sáng (Giờ Việt Nam)
+            // Giới hạn thời gian đăng nhập cho học viên: Không cho đăng nhập từ 23:00 đến 05:00 sáng (Giờ Việt Nam)
             const vnH = getVietnamHour();
-            if (vnH >= 22 || vnH < 5) {
+            if (vnH >= 23 || vnH < 5) {
                 showLoginError('Miss Nguyệt đóng cửa tiễn khách rồi. Hãy ngủ sớm và quay lại sau 05:00 sáng nhé! 😴');
                 return;
             }
@@ -1973,14 +1973,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Kiểm tra định kỳ giờ giới nghiêm (22:00 - 05:00): Nếu đang học mà qua 22:00 sẽ tự động khóa lại
+    // Kiểm tra định kỳ giờ giới nghiêm (23:00 - 05:00): Nếu đang học mà qua 23:00 sẽ tự động khóa lại
     setInterval(() => {
         const savedName = localStorage.getItem('vstep_student_name') || '';
         const isTeacherSaved = (savedName.trim().toUpperCase() === 'PTMN' || savedName.toLowerCase().includes('cô nguyệt'));
         if (isTeacherSaved) return;
 
         const vnH = getVietnamHour();
-        if (vnH >= 22 || vnH < 5) {
+        if (vnH >= 23 || vnH < 5) {
             if (loginOverlay) {
                 loginOverlay.classList.remove('hidden');
                 loginOverlay.style.display = 'flex';
